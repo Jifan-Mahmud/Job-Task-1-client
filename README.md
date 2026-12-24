@@ -5,8 +5,8 @@ A full-stack sports turf and court booking web application built with **Next.js 
 - **Topic & Roles**: Turf / court hourly booking — **Player**, **Owner**, **Admin**
 - **Client Repo**: https://github.com/Jifan-Mahmud/Job-Task-1-client
 - **Server Repo**: https://github.com/Jifan-Mahmud/Job-Task-1-server
-- **Live Client URL**: `<add-vercel-url-after-deploy>`
-- **Live Server URL**: `<add-render-or-railway-url-after-deploy>`
+- **Live Client URL**: https://fieldbook-client.vercel.app
+- **Live Server URL**: https://fieldbook-server.vercel.app
 
 ## Problem & Solution
 
