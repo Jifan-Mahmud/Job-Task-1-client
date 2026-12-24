@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Bars, Xmark, ArrowRightFromSquare } from "@gravity-ui/icons";
@@ -15,8 +15,50 @@ const NAV_LINKS = [
   { href: "/#how-it-works", label: "How it works" },
 ];
 
-export function Navbar() {
+function DesktopNavLinks() {
   const pathname = usePathname();
+  return (
+    <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
+      {NAV_LINKS.map((link) => {
+        const active =
+          link.href === "/turfs"
+            ? pathname.startsWith("/turfs")
+            : pathname === link.href;
+        return (
+          <Link
+            key={link.href}
+            href={link.href}
+            className={`text-[14px] transition-colors ${
+              active
+                ? "font-medium text-[var(--fb-ink)]"
+                : "text-[var(--fb-ink-secondary)] hover:text-[var(--fb-ink)]"
+            }`}
+          >
+            {link.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+function DesktopNavFallback() {
+  return (
+    <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
+      {NAV_LINKS.map((link) => (
+        <Link
+          key={link.href}
+          href={link.href}
+          className="text-[14px] text-[var(--fb-ink-secondary)] transition-colors hover:text-[var(--fb-ink)]"
+        >
+          {link.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+export function Navbar() {
   const router = useRouter();
   const { user, isLoading, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -35,24 +77,9 @@ export function Navbar() {
       <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between px-6 lg:px-8">
         <div className="flex items-center gap-8">
           <Logo />
-          <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
-            {NAV_LINKS.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`text-[14px] transition-colors ${
-                    active
-                      ? "font-medium text-[var(--fb-ink)]"
-                      : "text-[var(--fb-ink-secondary)] hover:text-[var(--fb-ink)]"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
+          <Suspense fallback={<DesktopNavFallback />}>
+            <DesktopNavLinks />
+          </Suspense>
         </div>
 
         <div className="hidden items-center gap-4 md:flex">
