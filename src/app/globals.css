@@ -1,28 +1,129 @@
-@import "tailwindcss";
-@import "@heroui/styles"; 
+@import "@heroui/styles";
 
+/*
+ * Fieldbook — Unslop Design Tokens
+ * World: chalk lines, morning turf, pavilion paper schedules.
+ * Palette: warm architectural neutrals + restrained pitch-moss accent (#1f5c3f).
+ */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fb-bg: #f7f6f2;
+  --fb-surface: #ffffff;
+  --fb-raised: #f0eee8;
+  --fb-ink: #171918;
+  --fb-ink-secondary: #4e5350;
+  --fb-ink-muted: #6c726e;
+  --fb-border: rgba(23, 25, 24, 0.09);
+  --fb-border-strong: rgba(23, 25, 24, 0.16);
+
+  --fb-accent: #1f5c3f;
+  --fb-accent-hover: #184932;
+  --fb-accent-soft: #e6efe9;
+  --fb-accent-ink: #f7faf8;
+
+  --fb-positive: #16794f;
+  --fb-positive-soft: #e8f4ee;
+  --fb-warning: #9a6700;
+  --fb-warning-soft: #f7f0df;
+  --fb-negative: #b42318;
+  --fb-negative-soft: #fbeceb;
+  --fb-info: #2d557d;
+  --fb-info-soft: #e8eff6;
+
+  /* Align HeroUI v3 theme variables to Fieldbook tokens */
+  --background: var(--fb-bg);
+  --foreground: var(--fb-ink);
+  --surface: var(--fb-surface);
+  --surface-foreground: var(--fb-ink);
+  --surface-secondary: var(--fb-raised);
+  --surface-secondary-foreground: var(--fb-ink);
+  --surface-tertiary: #e8e5dd;
+  --surface-tertiary-foreground: var(--fb-ink);
+  --overlay: var(--fb-surface);
+  --overlay-foreground: var(--fb-ink);
+  --muted: var(--fb-ink-muted);
+  --default: var(--fb-raised);
+  --default-foreground: var(--fb-ink);
+  --accent: var(--fb-accent);
+  --accent-foreground: var(--fb-accent-ink);
+  --success: var(--fb-positive);
+  --success-foreground: #ffffff;
+  --danger: var(--fb-negative);
+  --danger-foreground: #ffffff;
+  --field-background: var(--fb-surface);
+  --field-foreground: var(--fb-ink);
+  --field-placeholder: var(--fb-ink-muted);
+  --field-border: var(--fb-border-strong);
+  --field-border-width: 1px;
+  --radius: 0.5rem;
+  --field-radius: 0.5rem;
+  --border: var(--fb-border);
+  --focus: var(--fb-accent);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--fb-bg);
+  --color-foreground: var(--fb-ink);
+  --color-surface: var(--fb-surface);
+  --color-raised: var(--fb-raised);
+  --color-secondary-text: var(--fb-ink-secondary);
+  --color-muted-text: var(--fb-ink-muted);
+  --color-accent: var(--fb-accent);
+  --color-accent-hover: var(--fb-accent-hover);
+  --color-accent-soft: var(--fb-accent-soft);
+  --color-hairline: var(--fb-border);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--fb-bg);
+    color: var(--fb-ink);
+  }
+
+  body {
+    background-color: var(--fb-bg);
+    color: var(--fb-ink);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: var(--fb-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fb-accent);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature court-line subtle surface grid for preview slots (no neon, no glow) */
+.court-grid {
+  background-image:
+    linear-gradient(to right, rgba(31, 92, 63, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 92, 63, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Print-clean receipts */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
 }
