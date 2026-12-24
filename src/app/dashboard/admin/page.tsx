@@ -1,14 +1,14 @@
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
-import { StepOneDashboardPreview } from "@/components/auth/StepOneDashboardPreview";
+import { AdminDashboardClient } from "@/components/dashboard/AdminDashboardClient";
+
+export const metadata = {
+  title: "Admin dashboard — Fieldbook",
+};
 
 export default function AdminDashboardPage() {
   return (
     <ProtectedRoute allowedRoles={["admin"]}>
-      <StepOneDashboardPreview
-        expectedRole="admin"
-        heading="Admin dashboard"
-        description="Manage users, roles, account blocks, venues, and all Stripe payment records here."
-      />
+      <AdminDashboardClient />
     </ProtectedRoute>
   );
 }
