@@ -2,6 +2,15 @@ export type UserRole = "player" | "owner" | "admin";
 
 export type SportType = "Football" | "Cricket" | "Badminton" | "Tennis";
 
+export type BookingStatus =
+  | "pending"
+  | "paid"
+  | "approved"
+  | "completed"
+  | "cancelled";
+
+export type PaymentStatus = "unpaid" | "pending" | "paid";
+
 export interface User {
   id: string;
   name: string;
@@ -84,4 +93,51 @@ export interface TurfDetailResponse {
   item: Turf;
   date: string;
   slotStatuses: SlotStatus[];
+}
+
+export interface Booking {
+  id: string;
+  receiptCode: string;
+  turfId: string;
+  turfName: string;
+  turfSlug: string;
+  sport: SportType;
+  format: string;
+  city: string;
+  area: string;
+  address: string;
+  ownerId: string;
+  ownerName: string;
+  userId: string;
+  userName: string;
+  userEmail: string;
+  date: string;
+  timeSlot: string;
+  teamName: string;
+  notes: string;
+  amountBDT: number;
+  status: BookingStatus;
+  paymentStatus: PaymentStatus;
+  stripeSessionId: string | null;
+  paymentIntentId: string | null;
+  paidAt: string | null;
+  approvedAt: string | null;
+  completedAt: string | null;
+  cancelledAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PaymentRecord {
+  id: string;
+  bookingId: string;
+  receiptNumber: string;
+  amountBDT: number;
+  currency: string;
+  status: PaymentStatus;
+  stripeSessionId: string | null;
+  paymentIntentId: string | null;
+  customerEmail: string;
+  verifiedAt: string | null;
+  createdAt?: string;
 }

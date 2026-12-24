@@ -26,6 +26,10 @@ async function proxyRequest(request: NextRequest, context: RouteContext) {
   if (contentType) {
     headers.set("Content-Type", contentType);
   }
+  const origin = request.headers.get("origin") || request.nextUrl.origin;
+  if (origin) {
+    headers.set("Origin", origin);
+  }
 
   const token = await getAuthTokenFromCookie();
   if (token) {
