@@ -84,7 +84,10 @@ export function CheckoutClient() {
   }, [existingBookingId, turfIdParam, dateParam, slotParam]);
 
   useEffect(() => {
-    void loadContext();
+    const timer = window.setTimeout(() => {
+      void loadContext();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [loadContext]);
 
   const activeDate = existingBooking?.date || dateParam;

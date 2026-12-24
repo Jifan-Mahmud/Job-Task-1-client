@@ -28,8 +28,21 @@ export function FeaturedTurfsSection() {
   }, []);
 
   useEffect(() => {
-    void loadFeatured();
-  }, [loadFeatured]);
+    let active = true;
+    apiFetch<TurfListResponse>("/api/backend/turfs?limit=4&sort=rating_desc")
+      .then((data) => {
+        if (active) setTurfs(data.items);
+      })
+      .catch(() => {
+        if (active) setError("Could not load featured venues right now.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <section className="mx-auto max-w-[1280px] px-6 py-16 lg:px-8 lg:py-20">

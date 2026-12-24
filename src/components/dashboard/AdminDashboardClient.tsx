@@ -103,7 +103,10 @@ export function AdminDashboardClient() {
   }, []);
 
   useEffect(() => {
-    void loadAll();
+    const timer = window.setTimeout(() => {
+      void loadAll();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [loadAll]);
 
   const handleRoleChange = async (userId: string, role: UserRole) => {

@@ -89,7 +89,10 @@ export function ExploreTurfsClient() {
   }, [debouncedSearch, sport, city, maxPrice, sort, page]);
 
   useEffect(() => {
-    void fetchTurfs();
+    const timer = window.setTimeout(() => {
+      void fetchTurfs();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [fetchTurfs]);
 
   const hasFilters =

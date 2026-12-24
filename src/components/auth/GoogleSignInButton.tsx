@@ -51,7 +51,7 @@ export function GoogleSignInButton({
       'script[src="https://accounts.google.com/gsi/client"]'
     );
     if (existing && window.google?.accounts?.id) {
-      setScriptReady(true);
+      queueMicrotask(() => setScriptReady(true));
       return;
     }
 

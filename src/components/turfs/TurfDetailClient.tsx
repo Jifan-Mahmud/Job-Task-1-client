@@ -55,7 +55,10 @@ export function TurfDetailClient({ turfIdOrSlug }: TurfDetailClientProps) {
   }, [turfIdOrSlug, selectedDate]);
 
   useEffect(() => {
-    void loadDetail();
+    const timer = window.setTimeout(() => {
+      void loadDetail();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [loadDetail]);
 
   const handleContinue = () => {

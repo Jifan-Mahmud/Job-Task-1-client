@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "@gravity-ui/icons";
 import { Navbar } from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
+import { FadeIn } from "@/components/ui/FadeIn";
 import { FeaturedTurfsSection } from "@/components/home/FeaturedTurfsSection";
 import { SPORT_IMAGE_MAP, SPORTS } from "@/lib/config";
 
@@ -27,7 +28,7 @@ export default function HomePage() {
         {/* Hero */}
         <section className="border-b border-[var(--fb-border)]">
           <div className="mx-auto grid max-w-[1280px] items-center gap-12 px-6 py-16 lg:grid-cols-12 lg:px-8 lg:py-24">
-            <div className="lg:col-span-6">
+            <FadeIn className="lg:col-span-6">
               <h1 className="text-[40px] font-medium leading-[1.06] tracking-[-0.03em] text-[var(--fb-ink)] sm:text-[56px]">
                 Book the exact hour on the turf your squad plays
               </h1>
@@ -50,10 +51,10 @@ export default function HomePage() {
                   List your venue
                 </Link>
               </div>
-            </div>
+            </FadeIn>
 
             {/* Hero Visual Moment: Architectural pitch plate + live slot stamp */}
-            <div className="lg:col-span-6">
+            <FadeIn delay={0.06} className="lg:col-span-6">
               <div className="overflow-hidden rounded-[16px] border border-[var(--fb-border-strong)] bg-[var(--fb-surface)] shadow-[0_8px_24px_rgba(0,0,0,0.05)]">
                 <div className="relative aspect-[16/9] overflow-hidden bg-[#214f39]">
                   <img
@@ -102,7 +103,7 @@ export default function HomePage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </FadeIn>
           </div>
         </section>
 

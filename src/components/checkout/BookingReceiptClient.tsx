@@ -41,7 +41,10 @@ export function BookingReceiptClient({ bookingId }: { bookingId: string }) {
   }, [bookingId]);
 
   useEffect(() => {
-    void loadBooking();
+    const timer = window.setTimeout(() => {
+      void loadBooking();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [loadBooking]);
 
   const handleStatusChange = async (status: "approved" | "completed" | "cancelled") => {

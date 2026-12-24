@@ -45,13 +45,6 @@ export function PlayerDashboardClient() {
   const [profilePhone, setProfilePhone] = useState(user?.phone || "");
   const [savingProfile, setSavingProfile] = useState(false);
 
-  useEffect(() => {
-    if (user) {
-      setProfileName(user.name);
-      setProfilePhone(user.phone || "");
-    }
-  }, [user]);
-
   const loadData = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -69,7 +62,10 @@ export function PlayerDashboardClient() {
   }, []);
 
   useEffect(() => {
-    void loadData();
+    const timer = window.setTimeout(() => {
+      void loadData();
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [loadData]);
 
   const handleCancel = async (id: string) => {
